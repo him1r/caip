@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Oops! That was Phishing!</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      background:#f5f7fb;
+      color:#0f172a;
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:18px 14px;}
+    .brand{
+      background:#fff;border:1px solid #e5e7eb;border-radius:14px;
+      padding:12px 14px;box-shadow:0 10px 30px rgba(2,6,23,.07);
+      display:flex;justify-content:center;align-items:center;
+    }
+    .brand img{max-height:110px;max-width:100%;height:auto;}
+    .hero{
+      margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;
+      padding:22px;box-shadow:0 10px 30px rgba(2,6,23,.07);text-align:center;
+    }
+    .hero h1{margin:0 0 8px;font-size:34px;line-height:1.15;color:#dc2626;font-weight:900;}
+    .hero p{margin:0;color:#475569;font-size:15px;line-height:1.65;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+    .card{
+      background:#fff;border:1px solid #e5e7eb;border-radius:16px;
+      box-shadow:0 10px 30px rgba(2,6,23,.07);
+      padding:16px;
+    }
+    .card h2{margin:0 0 10px;font-size:18px;font-weight:900;letter-spacing:-.01em;}
+    .card p{margin:0 0 10px;color:#475569;font-size:14px;line-height:1.8;}
+    .demo{
+      margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;
+      box-shadow:0 10px 30px rgba(2,6,23,.07);overflow:hidden;
+    }
+    .demoHead{padding:16px 16px;border-bottom:1px solid #e5e7eb;text-align:center;background:linear-gradient(180deg,#fff,#f8fafc);}
+    .demoHead h2{margin:0;font-weight:900;font-size:20px;}
+    .demoHead p{margin:8px 0 0;color:#475569;font-size:14px;line-height:1.7;}
+    .btn{
+      display:inline-block;margin-top:10px;
+      border-radius:10px;border:1px solid rgba(37,99,235,.25);
+      background:linear-gradient(180deg,rgba(37,99,235,.16),rgba(37,99,235,.06));
+      padding:10px 16px;font-weight:900;text-decoration:none;color:#1e3a8a;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(37,99,235,.18);}
+    .btn[aria-disabled="true"]{opacity:.75;pointer-events:none;transform:none;box-shadow:none;}
+    .emailShell{padding:16px;}
+    .rowHead{display:flex;gap:12px;align-items:center;margin-bottom:12px;}
+    .subj{
+      flex:1;background:#fff;border:1px solid #d1d5db;border-radius:6px;
+      padding:10px 12px;font-weight:800;
+    }
+    .sender{color:#475569;font-size:13px;margin-top:6px;}
+    #wrapper{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;}
+    iframe.my-frame{width:100%;height:520px;border:0;background:#fff;}
+    footer{padding:18px 0;color:#64748b;text-align:center;font-size:12px;}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="brand">
+      <img src="https://caniphish-usa.s3.us-east-2.amazonaws.com/Users/17aa56f3-1a46-4774-8d4e-5a08a396d9e7/EmailFiles/Education-Website/breakdownservices.png"
+           alt="Breakdown Services">
+    </div>
+
+    <div class="hero">
+      <h1>Oops! That was a phishing website!</h1>
+      <p>This was an approved phishing simulation run as part of a security awareness training exercise by <b>Breakdown Services, Ltd</b>.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What is phishing?</h2>
+        <p>Phishing is a social engineering attack used to steal credentials or compromise systems by pretending to be a trusted entity.</p>
+        <p>Bulk phishing is common, while spear-phishing targets specific people/teams to increase success rate.</p>
+        <p><b>Read more:</b> <a href="../../supporting/Phishing-Infographic.pdf" target="_blank" rel="noopener">types of phishing attacks</a></p>
+      </div>
+
+      <div class="card">
+        <h2>Short training video</h2>
+        <video style="width:100%;border-radius:12px;" controls crossorigin="anonymous">
+          <source src="https://d3p8e1mvy30w84.cloudfront.net/videos/employee-phishing-training.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <div id="spotPhish" class="demo">
+      <div class="demoHead">
+        <h2>Learn to spot the phish</h2>
+        <p>Click the guided tour to see how urgency, spoofed sender details, engaging content and links are used to trick recipients.</p>
+        <a id="guidedTour" class="btn" href="javascript:void(0)">Begin the Guided Tour</a>
+      </div>
+
+      <div class="emailShell">
+        <div class="rowHead">
+          <div style="flex:1;">
+            <div id="emailTitle" class="subj">Urgent: Welcome to Your New Paycom Management Features!</div>
+            <div id="phishSender" class="sender">
+              <b>Paycom HR Portal</b> ( hrportal@paycom.com ) — to hrportal@paycom.com
+            </div>
+          </div>
+        </div>
+
+        <div id="wrapper">
+          <iframe class="my-frame" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Disclaimer: Any third party logo used as part of this phishing simulation is for instructional purposes only.
+    </footer>
+  </div>
+
+  <!-- Load your tour logic (and IntroJS via CDN inside it) -->
+  <script src="introjs/tour.js"></script>
+
+  <script>
+    // Configure the tour (file path + tokens)
+    window.PAYCOM_TOUR_CONFIG = {
+      emailTemplateUrl: "emails/paycom-urgent-features.html",
+      // This is the link that will be injected into the email when rendering in iframe
+      phishWebsite: "#MaliciousLink",
+      // Token replacements (optional)
+      tokens: {
+        "{{.Target-FName}}": "[REDACTED]"
+      }
+    };
+  </script>
+</body>
+</html>
